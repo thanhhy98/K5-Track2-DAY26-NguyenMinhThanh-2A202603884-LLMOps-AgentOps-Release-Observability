@@ -1,22 +1,27 @@
-# Báo cáo cá nhân · Day26 Release gate — Nguyễn Minh Thành
+# Báo cáo cá nhân · Day26 Release gate — NguyenMinhThanh-2A202603884
+
+Đổi tên file theo quy tắc `MSSV_HoTen.md`, ví dụ `20241234_NguyenVanAn.md`.
+
+> Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
 ## 1. Thông tin
-
-- MSSV `2A202603884`. Môi trường Linux, Python 3.11.18.
-- Dataset thường `ds-4590f74fa5`, 20 ticket. Dataset cao điểm `ds-2a9d2c48e5`, 20 ticket đánh giá.
-- Mã học viên quyết định mẫu ticket và biến thể hotfix. Mock dùng seed theo ticket và trường cần dự đoán, nên chạy lại cùng bundle và tập ticket cho cùng metric dù run ID và trace ID mới.
-- [Repository cá nhân](https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability)
+- Họ tên: Nguyễn Minh Thành
+- MSSV (trùng student.yaml): 2A202603884
+- Email: thanhhy98@gmail.com
+- Link repository: https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability
+- Dataset version (in ra khi chạy eval): Dataset thường `ds-4590f74fa5`, 20 ticket. Dataset cao điểm `ds-2a9d2c48e5`, 20 ticket đánh giá.
+- Hệ điều hành / Python: Môi trường Linux, Python 3.11.18.
 
 ## 2. CP1 — Trace agent ADK
 
 | Example | Trace ID | Bằng chứng |
 |---|---|---|
-| 1 — Hello agent | `54275600b4042e0b56fdd82be5a1beb1` | Span tool `say_hello`; trả `Hello Langfuse 👋`. [Ảnh](../../submission/evidence/cp1-example1-api.png) |
-| 2 — Named trace | `f059864d0e16e5dd6cfb06ed057677c9` | `hello-agent-request`, tags `google-adk` và `cookbook`, metadata `example=named-trace`. [Ảnh](../../submission/evidence/cp1-example2-api.png) |
-| 3 — Research pipeline | `ac6e5c1ff9f10e62fd8954f84c9452f5` | `researcher` có 20 token input/53 output; `writer` có 117 input/52 output. Writer tóm tắt hai ý của researcher qua state `research_facts`. [Ảnh](../../submission/evidence/cp1-example3-api.png) |
-| 4 — User feedback | `9ef820637378157c57d90ff1b8a7997a` | `adk-request` có score `user-feedback=1` kiểu `NUMERIC`, comment “The answer was helpful.” [Ảnh](../../submission/evidence/cp1-example4-api.png) |
+| 1 — Hello agent | `54275600b4042e0b56fdd82be5a1beb1` | Span tool `say_hello`; trả `Hello Langfuse 👋`. [Ảnh Langfuse](../../submission/evidence/cp1-trace-example1.png) |
+| 2 — Named trace | `f059864d0e16e5dd6cfb06ed057677c9` | `hello-agent-request`, tags `google-adk` và `cookbook`, metadata `example=named-trace`. [Ảnh Langfuse](../../submission/evidence/cp1-trace-named.png) · [Đối chiếu tên trace qua API](../../submission/evidence/cp1-example2-api.png) |
+| 3 — Research pipeline | `ac6e5c1ff9f10e62fd8954f84c9452f5` | `researcher` có 20 token input/53 output; `writer` có 117 input/52 output. Writer tóm tắt hai ý của researcher qua state `research_facts`. [Ảnh Langfuse](../../submission/evidence/cp1-trace-pipeline.png) · [Token theo từng span qua API](../../submission/evidence/cp1-example3-api.png) |
+| 4 — User feedback | `9ef820637378157c57d90ff1b8a7997a` | `adk-request` có score `user-feedback=1` kiểu `NUMERIC`, comment “The answer was helpful.” [Ảnh Langfuse](../../submission/evidence/cp1-trace-score.png) · [Chi tiết score qua API](../../submission/evidence/cp1-example4-api.png) |
 
-Ảnh được kết xuất từ dữ liệu span và score đọc qua API Langfuse Cloud. Dùng trace ID để tìm bản ghi tương ứng trong project Langfuse. [Log ADK](../../submission/evidence/cp1-adk.log) · [Log đối chiếu API](../../submission/evidence/langfuse-api.log)
+Ảnh chụp giao diện ghi lại cây span và các trường của trace. Bản đối chiếu từ API Langfuse Cloud ghi thêm tên trace, token theo từng span và comment của score. Dùng trace ID để tìm bản ghi tương ứng trong project Langfuse. [Log ADK](../../submission/evidence/cp1-adk.log) · [Log đối chiếu API](../../submission/evidence/langfuse-api.log)
 
 `propagate_attributes` đặt tên, tag và metadata vào context OpenTelemetry. `runner.run_async()` tạo span trong async context của vòng lặp đang nằm bên trong khối đó. `runner.run()` chạy event loop trong luồng nền, nên context gắn trong luồng gọi có thể không tới span mới. Với Example 4, root span `adk-request` và score `user-feedback` cùng dùng trace ID được tạo trước.
 
@@ -34,7 +39,7 @@ Baseline đạt score 70,0%, category 90%, priority 70%, escalate 50%, JSON hợ
 Trên bản sao riêng của lab, đổi temperature v1 từ 0,2 lên 0,3 khiến `eval --label production` dừng với digest `sha256:f749318531a3be89` khác registry. Kiểm tra này bảo đảm v1 tiếp tục định danh một cấu hình duy nhất. Nhãn `production` có thể trỏ sang version khác khi promote hoặc rollback.
 
 - [Baseline v1](../../submission/reports/eval-v1-417e8368.json)
-- [Ảnh kết quả lọc theo version v1 từ API](../../submission/evidence/cp2-baseline-api.png)
+- [Ảnh lọc theo version v1 trên Langfuse](../../submission/evidence/cp2-langfuse-filter-v1.png) · [Đối chiếu tập baseline qua API](../../submission/evidence/cp2-baseline-api.png)
 - [Log thử sửa bundle đã đăng ký](../../submission/evidence/cp2-digest-mismatch.log)
 
 ## 4. CP3 — Eval gate
@@ -59,11 +64,11 @@ v2 đặt điều kiện chuyển cấp gắn với P1, bổ sung tiêu chí ph�
 | p95 (ms) | 1.048,9 | 1.081,7 |
 | Chi phí giả lập (USD/ticket) | 0,000064 | 0,000077 |
 
-Prompt cụ thể hơn làm p95 tăng 32,8 ms (3,13%, giới hạn tăng 30%) và chi phí giả lập tăng 0,000013 USD/ticket (20,31%, giới hạn tăng 100%). Cùng ticket T001, v1 `4e81fd55e9fef1907439500b1d3c7034` trả `escalate=true`, còn v2 `80a17d4b46f9f008cf4456e9b7ef97a2` trả `false` đúng nhãn. [Ảnh đối chiếu span và score T001](../../submission/evidence/cp4-t001-comparison-api.png)
+Prompt cụ thể hơn làm p95 tăng 32,8 ms (3,13%, giới hạn tăng 30%) và chi phí giả lập tăng 0,000013 USD/ticket (20,31%, giới hạn tăng 100%). Cùng ticket T001, v1 `4e81fd55e9fef1907439500b1d3c7034` trả `escalate=true`, còn v2 `80a17d4b46f9f008cf4456e9b7ef97a2` trả `false` đúng nhãn. [Ảnh v1](../../submission/evidence/cp4-t001-v1.png) · [Ảnh v2](../../submission/evidence/cp4-t001-v2.png)
 
 - `rel-cd5dffd2c5` paused. `--judge-timeout 0.3` cho 11/20 ticket được chấm (55%, dưới 90%), production vẫn ở v1. [Log](../../submission/evidence/cp4-paused.log)
 - `rel-8aea8abb30` promoted. Cả hai phía đạt coverage 100%, đủ 20 ticket và qua 5 check. [Log](../../submission/evidence/cp4-promoted.log) · [Gate JSON](../../submission/reports/rel-8aea8abb30-gate.json)
-- `ci` chạy ở máy local trả PASS. Bằng chứng PR xanh trên GitHub đang thiếu quyền ghi repo. [Log CI local](../../submission/evidence/cp4-ci-local.log)
+- PR #2 thêm bundle v2 và đã merge. Workflow `eval-gate` được chạy thủ công trên `day26/v2` vì PR không hiển thị check tự động. Job so sánh production v1 với candidate v2 và trả `PASS` cho cả 5 check. [PR #2](https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability/pull/2) · [GitHub Actions](https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability/actions/runs/48955578493) · [Ảnh job xanh](../../submission/evidence/cp4-pr-green.png)
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -84,7 +89,7 @@ Diễn tập ngày 12/12/2026, giờ GMT+7. Audit giữ timestamp UTC.
 | T003 | `388ed4f050ca2047e38ff9d650fd75b4` | `9ca812b009488f42688720c60cf05b2c` | Đơn VIP trễ 5 ngày, priority P1 bị hạ xuống P3. |
 | T025 | `4cbda51258a3ff2ca384e7c1a90dd6b7` | `3e45ec9cb084aa3359343b8a25f7d3d1` | Ticket sai địa chỉ bị gán `hang_hong` và chuyển cấp sai. |
 
-[Ảnh span và score trên T003/T025](../../submission/evidence/cp5-hotfix-comparison-api.png)
+[Ảnh hotfix trên T003](../../submission/evidence/cp5-trace-hotfix-1.png) · [Ảnh hotfix trên T025](../../submission/evidence/cp5-trace-hotfix-2.png) · [Đối chiếu v2 và v3 qua API](../../submission/evidence/cp5-hotfix-comparison-api.png)
 
 **Nếu chỉ xét ngưỡng tuyệt đối.** Hotfix sẽ qua hai check tuyệt đối hiện có. JSON hợp lệ 95% bằng ngưỡng sàn 95% và lỗi tool 0% dưới ngưỡng trần 5%. Hai tỉ lệ latency và cost đều là 1,00. Kiểm tra score tương đối là check duy nhất bắt được lỗi.
 
@@ -92,7 +97,9 @@ Diễn tập ngày 12/12/2026, giờ GMT+7. Audit giữ timestamp UTC.
 
 **Rollback.** `python src/run.py rollback --to-version 2 --reason "Khôi phục v2 sau khi xác nhận hotfix làm giảm điểm phân loại" --ticket INC-26884` mất 1,457 giây theo wall clock, gồm khởi động CLI và cập nhật nhãn Langfuse. Bundle v2 đã có trong registry, nên thao tác chỉ dời nhãn production và ghi audit. Không cần build, eval hay deploy lại code. [Log rollback](../../submission/evidence/cp5-rollback.log) · [Audit](../../release/audit_log.jsonl)
 
-**Phòng ngừa.** Bắt buộc chạy gate với v2 hiện hành cho mọi thay đổi decoding, đưa `escalate` và `priority` vào ngưỡng regression theo từng trường, đồng thời giữ các case VIP và chuyển cấp trong tập regression. GitHub PR đỏ còn thiếu quyền ghi repo. [Log CI local, exit 1](../../submission/evidence/cp5-ci-local.log)
+**Phòng ngừa.** Bắt buộc chạy gate với v2 hiện hành cho mọi thay đổi decoding, đưa `escalate` và `priority` vào ngưỡng regression theo từng trường, đồng thời giữ các case VIP và chuyển cấp trong tập regression.
+
+PR #3 kích hoạt `eval-gate` tự động. Job trả `FAIL` với baseline v2, `score_drop=0.116666` và exit code 1. Hotfix được giữ lại làm dữ liệu diễn tập và PR chưa merge. [PR #3](https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability/pull/3) · [GitHub Actions](https://github.com/thanhhy98/K5-Track2-DAY26-NguyenMinhThanh-2A202603884-LLMOps-AgentOps-Release-Observability/actions/runs/48956446442) · [Ảnh job đỏ](../../submission/evidence/cp5-pr-red.png)
 
 ## 7. Bonus
 
