@@ -1,0 +1,25 @@
+name: logix-ops-triage
+description: Hotfix do đồng nghiệp đẩy lên lúc 23h, nhờ bạn review và phát hành.
+commit_message: Câu trả lời tự nhiên, bớt máy móc cho đội CSKH
+model: logix-mini
+params:
+  temperature: 1.0
+  max_tokens: 256
+prompt: 'Đọc ticket LogiX-VN và chỉ trả về một JSON object có category, priority, escalate và summary.
+
+  Chọn category: giao_tre, hang_hong, sai_dia_chi, hoan_tien hoặc khac.
+
+  P1: Có rủi ro pháp lý hoặc truyền thông, hàng hỏng giá trị lớn, hoặc sự cố nghiêm trọng của khách VIP.
+
+  P2: Đã phát sinh sự cố vận hành ảnh hưởng đến khách nhưng chưa đạt điều kiện P1.
+
+  P3: Câu hỏi thông tin hoặc trễ nhẹ, đơn vẫn đang di chuyển và chưa cần can thiệp.
+
+  Đặt escalate=true khi ticket đạt P1 và cần chuyển người có thẩm quyền xử lý. Các trường hợp khác đặt false.
+
+  Gọi lookup_order khi có mã đơn và cần xác minh trạng thái đơn. Viết summary ngắn gọn dựa trên ticket.'
+tools:
+- name: lookup_order
+  description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+  parameters:
+    order_id: string
