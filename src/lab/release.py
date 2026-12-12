@@ -63,8 +63,43 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
        stage = "production"; override = dict override (nếu có) hoặc None;
        production_version_after = version đang giữ nhãn production SAU khi xử lý xong.
     """
-    # TODO CP4: hoàn thành hàm này.
-    raise NotImplementedError("TODO CP4: decide_and_record")
+    candidate_entry = registry.register(candidate)
+    decision = gate_result["decision"]
+    if override is not None:
+        if override.get("name") not in policy["allowed_overrides"]:
+            raise ValueError("Override không được policy cho phép.")
+        if not all(isinstance(override.get(key), str) and override[key].strip() for key in ("reason", "ticket")):
+            raise ValueError("Override cần reason và ticket không rỗng.")
+
+    if decision == "PASS":
+        action = "promoted"
+        registry.set_label(candidate_entry["version"], "production", reason=f"{release_id}: PASS")
+    elif override is not None:
+        action = "override-promoted"
+        reason = f"{release_id}: {override['name']} ({override['ticket']}) — {override['reason']}"
+        registry.set_label(candidate_entry["version"], "production", reason=reason)
+    else:
+        action = {"FAIL": "blocked", "INCONCLUSIVE": "paused"}[decision]
+
+    record = {
+        "release_id": release_id,
+        "timestamp": now(),
+        "actor": actor,
+        "stage": "production",
+        "decision": decision,
+        "action": action,
+        "candidate_version": candidate_entry["version"],
+        "candidate_digest": candidate_entry["digest"],
+        "baseline_version": baseline_entry["version"],
+        "baseline_digest": baseline_entry["digest"],
+        "policy_version": policy["policy_version"],
+        "dataset_version": dataset_version,
+        "evidence": evidence,
+        "override": override,
+        "production_version_after": registry.by_label("production")["version"],
+    }
+    append_audit(audit_path, record)
+    return record
 
 
 # ---------------------------------------------------------------------------
