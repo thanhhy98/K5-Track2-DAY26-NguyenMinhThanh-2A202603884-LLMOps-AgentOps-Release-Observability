@@ -18,6 +18,15 @@
       "commit_message": "Nêu điều kiện chuyển cấp và phân biệt P1, P2, P3",
       "created_at": "2026-12-12T08:07:31+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:cf14d82194e38fa2",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Câu trả lời tự nhiên, bớt máy móc cho đội CSKH",
+      "created_at": "2026-12-12T08:07:43+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T08:07:37+00:00",
       "reason": "rel-8aea8abb30: PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:07:49+00:00",
+      "reason": "rel-27e3e97871: emergency-promotion-v1 (INC-26884) — Diễn tập yêu cầu Sales đưa hotfix lên gấp theo INC-26884 và đo tác động trước khi khôi phục"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:07:54+00:00",
+      "reason": "rollback: Khôi phục v2 sau khi xác nhận hotfix làm giảm điểm phân loại (INC-26884)"
     }
   ]
 }

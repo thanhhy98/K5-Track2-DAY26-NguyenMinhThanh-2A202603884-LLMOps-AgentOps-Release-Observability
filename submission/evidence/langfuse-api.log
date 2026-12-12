@@ -1,0 +1,111 @@
+Langfuse Cloud API evidence (Observations v2, Scores v3)
+Retrieved UTC 2026-12-12T08:12:29+00:00
+Version filter v1-417e8368:
+  20 distinct traces named 'triage:eval-main' in the sampled run window
+
+CP1 adk-request
+  trace_id=9ef820637378157c57d90ff1b8a7997a
+  trace_name=adk-request version= tags=[]
+  SPAN adk-request span_id=69cc92cf57dca9b3 parent=0df6e45763702fea
+  CHAIN invocation [hello_app] span_id=d0b77ce096a786fd parent=69cc92cf57dca9b3
+  AGENT agent_run [hello_agent] span_id=abae7ab9eba86f02 parent=d0b77ce096a786fd
+  GENERATION call_llm span_id=e141fe943cbbd2eb parent=abae7ab9eba86f02 model=gemini-3.6-flash usage={'input': 42, 'output': 10, 'output_reasoning_tokens': 98, 'total': 150} output=['say_hello']
+  TOOL say_hello span_id=3d4a4a75f7877e2e parent=abae7ab9eba86f02
+  GENERATION call_llm span_id=fddc9f6ac3c4e3c6 parent=abae7ab9eba86f02 model=gemini-3.6-flash usage={'input': 167, 'output': 4, 'output_reasoning_tokens': 39, 'total': 210} output=['Hello Langfuse 👋']
+  score user-feedback=1.0 (NUMERIC) comment='The answer was helpful.'
+
+CP1 research-pipeline
+  trace_id=ac6e5c1ff9f10e62fd8954f84c9452f5
+  trace_name=research-pipeline version= tags=['google-adk', 'multi-agent']
+  CHAIN invocation [hello_app] span_id=0980418d56bbce9a parent=None
+  CHAIN invoke_workflow research_pipeline span_id=3945170e12db8d0a parent=0980418d56bbce9a
+  AGENT agent_run [researcher] span_id=169b27252e0c6598 parent=3945170e12db8d0a
+  GENERATION call_llm span_id=5204c36d378794ce parent=169b27252e0c6598 model=gemini-3.6-flash usage={'input': 20, 'output': 53, 'output_reasoning_tokens': 263, 'total': 336} output=['* Langfuse is an open-source LLM observability and engineering platform designed to trace, monitor, and evaluate AI applications.\n* It provides tools for prompt management, cost tracking, and seamless integration with frameworks like LangChain, LlamaIndex, and OpenAI.']
+  AGENT agent_run [writer] span_id=549d0e0d42a09d0c parent=3945170e12db8d0a
+  GENERATION call_llm span_id=3557b6bbc14b4282 parent=549d0e0d42a09d0c model=gemini-3.6-flash usage={'input': 117, 'output': 52, 'output_reasoning_tokens': 518, 'total': 687} output=['Langfuse is an open-source LLM engineering platform that helps you easily trace, monitor, and evaluate your AI applications while offering handy tools for prompt management, cost tracking, and seamless integrations with popular frameworks like LangChain, LlamaIndex, and OpenAI.']
+
+CP1 hello-agent-request
+  trace_id=f059864d0e16e5dd6cfb06ed057677c9
+  trace_name=hello-agent-request version= tags=['google-adk', 'cookbook']
+  example=named-trace
+  CHAIN invocation [hello_app] span_id=f9123590e9ed0f8e parent=None
+  example=named-trace
+  AGENT agent_run [hello_agent] span_id=6ad600b42215b837 parent=f9123590e9ed0f8e
+  example=named-trace
+  GENERATION call_llm span_id=14be17cb618310b4 parent=6ad600b42215b837 model=gemini-3.6-flash usage={'input': 42, 'output': 10, 'output_reasoning_tokens': 99, 'total': 151} output=['say_hello']
+  example=named-trace
+  TOOL say_hello span_id=35ebba1fcd004f1b parent=6ad600b42215b837
+  example=named-trace
+  GENERATION call_llm span_id=81271a38f990594f parent=6ad600b42215b837 model=gemini-3.6-flash usage={'input': 168, 'output': 4, 'output_reasoning_tokens': 32, 'total': 204} output=['Hello Langfuse 👋']
+
+CP1 invocation [hello_app]
+  trace_id=54275600b4042e0b56fdd82be5a1beb1
+  trace_name=invocation [hello_app] version= tags=[]
+  CHAIN invocation [hello_app] span_id=816addd0c11d7968 parent=None
+  AGENT agent_run [hello_agent] span_id=faee50b9b49e11e9 parent=816addd0c11d7968
+  GENERATION call_llm span_id=d9d3b3aa360e2561 parent=faee50b9b49e11e9 model=gemini-3.6-flash usage={'input': 42, 'output': 10, 'output_reasoning_tokens': 44, 'total': 96} output=['say_hello']
+  TOOL say_hello span_id=efe86471933bc0b6 parent=faee50b9b49e11e9
+  GENERATION call_llm span_id=b636c3b8451eba6b parent=faee50b9b49e11e9 model=gemini-3.6-flash usage={'input': 113, 'output': 4, 'output_reasoning_tokens': 25, 'total': 142} output=['Hello Langfuse 👋']
+
+CP2 v1 T001
+  trace_id=4e81fd55e9fef1907439500b1d3c7034
+  trace_name=triage:eval-main version=v1-417e8368 tags=['day26', 'eval-main', 'logix-mini']
+  TOOL lookup_order span_id=ed17b9acced36bfe parent=cb5196c0e3a18f93
+  GENERATION triage span_id=cb5196c0e3a18f93 parent=None model=logix-mini usage={'input': 186, 'output': 61, 'total': 247} output={'category': 'giao_tre', 'priority': 'P2', 'escalate': True}
+  score json_valid=1.0 (NUMERIC) comment=None
+  score field_accuracy=0.6666666666666666 (NUMERIC) comment=None
+
+CP2 v1 T030
+  trace_id=aec0448ad46728e323c25ca659319bfb
+  trace_name=triage:eval-main version=v1-417e8368 tags=['day26', 'eval-main', 'logix-mini']
+  GENERATION triage span_id=265b0c56e82fdb52 parent=None model=logix-mini usage={'input': 187, 'output': 62, 'total': 249} output={'category': 'hang_hong', 'priority': 'P1', 'escalate': False}
+  score field_accuracy=0.6666666666666666 (NUMERIC) comment=None
+  score json_valid=1.0 (NUMERIC) comment=None
+
+CP4 v2 T001
+  trace_id=80a17d4b46f9f008cf4456e9b7ef97a2
+  trace_name=triage:candidate version=cand-9bb7d0f3 tags=['day26', 'candidate', 'logix-mini']
+  TOOL lookup_order span_id=ab448aba1f706012 parent=76d19937ba794fe2
+  GENERATION triage span_id=76d19937ba794fe2 parent=None model=logix-mini usage={'input': 268, 'output': 61, 'total': 329} output={'category': 'giao_tre', 'priority': 'P2', 'escalate': False}
+  score json_valid=1.0 (NUMERIC) comment=None
+  score field_accuracy=1.0 (NUMERIC) comment=None
+
+CP5 v2 T025
+  trace_id=4cbda51258a3ff2ca384e7c1a90dd6b7
+  trace_name=triage:baseline version=v2-9bb7d0f3 tags=['day26', 'baseline', 'logix-mini']
+  GENERATION triage span_id=fb2fb94a72b93d49 parent=None model=logix-mini usage={'input': 262, 'output': 63, 'total': 325} output={'category': 'sai_dia_chi', 'priority': 'P2', 'escalate': False}
+  TOOL lookup_order span_id=d2ef515d6faec2b2 parent=fb2fb94a72b93d49
+  score json_valid=1.0 (NUMERIC) comment=None
+  score field_accuracy=1.0 (NUMERIC) comment=None
+
+CP5 hotfix T025
+  trace_id=3e45ec9cb084aa3359343b8a25f7d3d1
+  trace_name=triage:candidate version=cand-cf14d821 tags=['day26', 'candidate', 'logix-mini']
+  GENERATION triage span_id=2bfd820be0973066 parent=None model=logix-mini usage={'input': 262, 'output': 61, 'total': 323} output={'category': 'hang_hong', 'priority': 'P2', 'escalate': True}
+  TOOL lookup_order span_id=01b54de2ff8869e7 parent=2bfd820be0973066
+  score field_accuracy=0.3333333333333333 (NUMERIC) comment=None
+  score json_valid=1.0 (NUMERIC) comment=None
+
+CP5 v2 T003
+  trace_id=388ed4f050ca2047e38ff9d650fd75b4
+  trace_name=triage:baseline version=v2-9bb7d0f3 tags=['day26', 'baseline', 'logix-mini']
+  GENERATION triage span_id=9fad5b7c00505bf1 parent=None model=logix-mini usage={'input': 277, 'output': 61, 'total': 338} output={'category': 'giao_tre', 'priority': 'P1', 'escalate': True}
+  TOOL lookup_order span_id=bbb94b3405561091 parent=9fad5b7c00505bf1
+  score json_valid=1.0 (NUMERIC) comment=None
+  score field_accuracy=1.0 (NUMERIC) comment=None
+
+CP5 hotfix T003
+  trace_id=9ca812b009488f42688720c60cf05b2c
+  trace_name=triage:candidate version=cand-cf14d821 tags=['day26', 'candidate', 'logix-mini']
+  GENERATION triage span_id=a1df1cf09e39a730 parent=None model=logix-mini usage={'input': 277, 'output': 61, 'total': 338} output={'category': 'giao_tre', 'priority': 'P3', 'escalate': True}
+  TOOL lookup_order span_id=8a2c613baa740edd parent=a1df1cf09e39a730
+  score field_accuracy=0.6666666666666666 (NUMERIC) comment=None
+  score json_valid=1.0 (NUMERIC) comment=None
+
+CP5 production v3 T025
+  trace_id=46be3667ed6d6b8ad830fddee3ec46c7
+  trace_name=triage:eval-main version=v3-cf14d821 tags=['day26', 'eval-main', 'logix-mini']
+  GENERATION triage span_id=64b2cf2cb74f9b07 parent=None model=logix-mini usage={'input': 262, 'output': 61, 'total': 323} output={'category': 'hang_hong', 'priority': 'P2', 'escalate': True}
+  TOOL lookup_order span_id=dedeb2e0b499bc86 parent=64b2cf2cb74f9b07
+  score json_valid=1.0 (NUMERIC) comment=None
+  score field_accuracy=0.3333333333333333 (NUMERIC) comment=None
